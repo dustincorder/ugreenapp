@@ -112,12 +112,15 @@ jobs:
 
       - name: Build Tauri v2 desktop bundle
         working-directory: desktop
+        env:
+          NO_STRIP: "true"
         run: npm run tauri -- build --bundles ${{ matrix.bundles }}
 
       - name: Upload desktop installers
         uses: actions/upload-artifact@v4
         with:
           name: ugreen-audio-desktop-${{ matrix.platform }}
+          if-no-files-found: error
           path: |
             target/release/bundle/deb/*.deb
             target/release/bundle/appimage/*.AppImage
@@ -154,6 +157,25 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: "UGREEN Audio ${{ github.ref_name }}"
           generate_release_notes: true
           draft: false
+          body: |
+            ## UGREEN Audio Desktop App
+
+            Control your UGREEN Bluetooth headphones from **Windows** and **Linux** — battery status, Noise Cancellation & Transparency, 8 Equalizer presets, Voice Prompts, LDAC / Game Mode / Dual Connection toggles, and live physical-button sync.
+
+            ### Which file should I download?
+
+            | Operating System | Recommended Download | How to Run |
+            | --- | --- | --- |
+            | **Windows 10 / 11** | `*-setup.exe` *(or `.msi`)* | Double-click to install. If Windows SmartScreen warns about an unsigned app, click **More info → Run anyway**. |
+            | **Ubuntu / Debian / Linux Mint** | `*.deb` | Double-click to install, or run `sudo apt install ./<file>.deb`. |
+            | **Other Linux distros** | `*.AppImage` | Mark as executable (`chmod +x <file>.AppImage` or via Properties) and double-click to run. |
+            | **Command-Line (Advanced)** | `ugreen_core-linux-x86_64` / `ugreen_core-windows-x86_64.exe` | Standalone CLI binary (supports `--demo` mode and `--json` output). |
+
+            ### Quick Start
+            1. Pair your headphones in your computer's standard **Bluetooth Settings** first.
+            2. Open **UGREEN Audio** and click your headset in the left sidebar.
+            3. Don't have a headset nearby? Toggle **Demo Mode** in the sidebar to preview the app.
           files: release-files/*
