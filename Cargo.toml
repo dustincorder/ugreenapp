@@ -1,3 +1,4 @@
 [workspace]
 resolver = "3"
-members = ["core"]
+members = ["core", "desktop/src-tauri"]
+default-members = ["core"]
